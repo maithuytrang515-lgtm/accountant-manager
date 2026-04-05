@@ -1,0 +1,43 @@
+﻿@model VPWebsiteMVC.Models.DMTK
+
+<div class="container mt-4">
+    <h2 class="text-primary">Thêm mới DMTK</h2>
+
+    <form method="post" class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mã TK:</label>
+                    <input type="text" name="MaTK" class="form-control" placeholder="Nhập mã tài khoản" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tên TK:</label>
+                    <input type="text" name="TenTK" class="form-control" placeholder="Nhập tên tài khoản" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">TK Cấp Trên:</label>
+                    <input type="text" name="TKCapTren" class="form-control" placeholder="Nhập tài khoản cấp trên" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Cấp TK:</label>
+                    <input type="number" name="CapTK" class="form-control" placeholder="Nhập cấp tài khoản" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Nút Lưu -->
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Thêm
+        </button>
+        <!-- Quay lại -->
+        <a href="@Url.Action("Index", "DMTK")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

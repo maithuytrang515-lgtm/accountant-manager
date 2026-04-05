@@ -1,0 +1,43 @@
+﻿@model IEnumerable<VPWebsiteMVC.Models.TaiKhoanNH>
+
+<div class="container mt-4">
+    <h2 class="mb-3 text-primary">Danh sách Tài Khoản NH</h2>
+
+    <a href="@Url.Action("Create", "TaiKhoanNH")" class="btn btn-success mb-3">
+        <i class="fas fa-plus"></i> Thêm mới
+    </a>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Số Tài Khoản NH</th>
+                <th>Chủ Tài Khoản</th>
+                <th>Chi Nhánh</th>
+                <th>Mã Ngân Hàng</th>
+                <th class="text-center">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SoTKNH</td>
+                    <td>@item.ChuTaiKhoan</td>
+                    <td>@item.ChiNhanh</td>
+                    <td>@item.MaNH</td>
+                    <td class="text-center">
+                        <a href="@Url.Action("Edit", "TaiKhoanNH", new { id = item.SoTKNH })" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i> Sửa
+                        </a>
+                        <a href="@Url.Action("Delete", "TaiKhoanNH", new { id = item.SoTKNH })" class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

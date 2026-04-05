@@ -1,0 +1,76 @@
+@model VPWebsiteMVC.Models.PhieuKT
+
+<div class="container mt-4">
+    <h2 class="text-primary">Sửa Thông Tin Phiếu Kế Toán</h2>
+
+    <form method="post" class="mt-3">
+        <input type="hidden" name="SoCT" value="@Model.SoCT" />
+
+        <div class="row">
+            <div class="col-md-6">
+
+                <div class="mb-3">
+                    <label class="form-label">Số Chứng Từ:</label>
+                    <input type="text" class="form-control" value="@Model.SoCT" readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ngày Chứng Từ:</label>
+                    <input type="date" name="NgayCT" class="form-control" value="@Model.NgayCT?.ToString("yyyy-MM-dd")" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nhà Cung Cấp:</label>
+                    <select asp-for="MaKH" class="form-select" asp-items="ViewBag.DMKHList">
+                        <option value="">-- Chọn KH/NCC --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tài Khoản Nợ:</label>
+                    <select asp-for="CTPhieu.TKNo" class="form-select" asp-items="ViewBag.DMTKList">
+                        <option value="">-- Chọn tài khoản nợ --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tài Khoản Có:</label>
+                    <select asp-for="CTPhieu.TKCo" class="form-select" asp-items="ViewBag.DMTKList">
+                        <option value="">-- Chọn tài khoản có --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Tiền:</label>
+                    <input type="number" name="CTPhieu.SoTien" class="form-control"
+                           value="@(Model.CTPhieu?.SoTien.HasValue == true ? Model.CTPhieu.SoTien.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "")" />
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="mb-3">
+                    <label class="form-label">Lý Do Thu:</label>
+                    <input type="text" name="LyDo" class="form-control" value="@Model.LyDo" />
+                </div>
+
+                <!-- Thêm CTLQ -->
+                <div class="mb-3">
+                    <label class="form-label">Chứng Từ Liên Quan:</label>
+                    <input type="text" name="CTLQ" class="form-control" value="@Model.CTLQ" />
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Lưu
+        </button>
+        <a href="@Url.Action("Index", "PhieuKT")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Hủy
+        </a>
+    </form>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

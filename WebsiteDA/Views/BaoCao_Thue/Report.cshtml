@@ -1,0 +1,141 @@
+@model List<VPWebsiteMVC.Models.BaoCao_Thue>
+
+@{
+    ViewBag.Title = "Báo cáo thuế";
+}
+
+<div class="container mt-4">
+    <!-- Header với Logo và Tên công ty + Mẫu số bên phải -->
+    <div class="d-flex justify-content-between align-items-start mb-1" style="gap: 20px;">
+        <div class="d-flex align-items-center">
+            <img src="~/images/logo-hymetco.png" style="height: 35px; margin-right: 10px;" alt="Logo">
+            <span class="">CÔNG TY CỔ PHẦN THIẾT BỊ KHÍ TƯỢNG THỦY VĂN VÀ MÔI TRƯỜNG VIỆT NAM</span>
+        </div>
+        <div class="text-end small" style="white-space: nowrap;">
+            <strong>Mẫu số S10- DN</strong><br />
+            <em>
+                Ban hành kèm theo Thông tư số<br />
+                200/2014/TT-BTC ngày<br />
+                22/12/2014 của Bộ Tài chính
+            </em>
+        </div>
+    </div>
+    <!-- Tiêu đề báo cáo -->
+    <h2 class="text-center mt-4">BẢNG KÊ THUẾ GTGT ĐẦU VÀO</h2>
+    <h5 class="text-center">
+        Từ ngày: <b>@ViewBag.TuNgay.ToString("dd/MM/yyyy")</b>
+        đến ngày: <b>@ViewBag.DenNgay.ToString("dd/MM/yyyy")</b>
+    </h5>
+
+    <!-- Thêm mã tài khoản và tên tài khoản dưới ngày -->
+    <h6 class="text-center mt-2">
+        <!--Mã tài khoản: <b>@ViewBag.MaTK</b> - Tên tài khoản: <b>@ViewBag.TenTK</b>-->
+    </h6>
+
+    <!-- Tạo bảng với các cột thông tin -->
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered table-hover">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>Ngày chứng từ</th>
+                    <th>Số chứng từ</th>
+                    <th>Mã NCC</th>
+                    <th>Tên NCC</th>
+                    <th>Tiền hàng</th>
+                    <th>Thuế suất</th>
+                    <th>Tiền thuế</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NgayCT.ToString("dd/MM/yyyy")</td>
+                        <td>@item.SoCT</td>
+                        <td>@item.MaKH</td>
+                        <td>@item.TenNCC</td>
+                        <td class="text-end">@item.TienHang.ToString("N0")</td>
+                        <td class="text-end">@item.ThueSuat.ToString("N0")</td>
+                        <td class="text-end">@item.TienThue.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold text-end">
+                    <td colspan="4" class="text-center">Tổng cộng</td>
+                    <td>@Model.Sum(x => x.TienHang).ToString("N0")</td>
+                    <td></td>
+                    <td>@Model.Sum(x => x.TienThue).ToString("N0")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- Ngày tháng năm -->
+    <div class="text-end mt-5 mb-3 pe-5">
+        <i>Ngày ...... tháng ...... năm ......</i>
+    </div>
+
+    <!-- Ký và thông tin người lập -->
+    <div class="row mt-5">
+        <div class="col-4 text-center">
+            <h5>Người lập báo cáo</h5>
+            <p>(Ký và ghi rõ họ tên)</p>
+        </div>
+        <div class="col-4 text-center">
+            <h5>Kế toán trưởng</h5>
+            <p>(Ký và ghi rõ họ tên)</p>
+        </div>
+        <div class="col-4 text-center">
+            <h5>Giám đốc</h5>
+            <p>(Ký và đóng dấu)</p>
+        </div>
+    </div>
+
+    <!-- Nút in báo cáo -->
+    <div class="text-center mt-4">
+        <button onclick="window.print()" class="btn btn-primary">
+            <i class="bi bi-printer"></i> In báo cáo
+        </button>
+    </div>
+</div>
+
+<!-- Print-specific styles -->
+<style>
+    /* Thêm style cho phần hiển thị khi in */
+    @@media print {
+        /* Ẩn thanh menu (navbar) */
+        nav, footer, .navbar, .btn-primary
+
+    {
+        display: none !important;
+    }
+    /* Ẩn tiêu đề "Báo cáo công nợ - VP Web", "2025 - VPWebsiteMVC" */
+    .header-info {
+        display: none !important;
+    }
+    /* Hiển thị lại phần cần thiết khi in */
+    .print-container, .print-container * {
+        visibility: visible;
+    }
+
+    .company-name {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin-right: 20px;
+    }
+
+    /* Cải thiện bố cục khi in */
+    .table {
+        width: 100%;
+    }
+
+    /* Thêm cỡ chữ nhỏ cho phần mã tài khoản và tên tài khoản khi in */
+    h6 {
+        font-size: 12px;
+        margin-top: 20px;
+    }
+
+    }
+</style>

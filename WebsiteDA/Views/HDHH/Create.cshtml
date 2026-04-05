@@ -1,0 +1,295 @@
+@model VPWebsiteMVC.Models.HDHH
+@{
+    ViewData["Title"] = "Thêm Hóa Đơn Bán Hàng";
+    var dmkhList    = ViewBag.DMKHList  as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+    var dmtkList    = ViewBag.DMTKList  as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+    var mahhList    = ViewBag.MaHHList  as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+    var dvtList     = ViewBag.DVTListOnly as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<div class="page-header mb-4">
+    <h4 class="fw-bold"><i class="fas fa-plus-circle text-success me-2"></i>THÊM HÓA ĐƠN BÁN HÀNG</h4>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Hóa đơn bán hàng</a></li>
+            <li class="breadcrumb-item active">Thêm mới</li>
+        </ol>
+    </nav>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            { <li>@error.ErrorMessage</li> }
+        </ul>
+    </div>
+}
+
+<form method="post" action="@Url.Action("Create")">
+    @Html.AntiForgeryToken()
+
+    <div class="row g-3">
+        <!-- HEADER CARD -->
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white py-2">
+                    <i class="fas fa-file-alt me-1"></i> Thông tin hóa đơn
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Số CT <span class="text-danger">*</span></label>
+                            <input name="SoCT" class="form-control" value="@Model.SoCT" required maxlength="10" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Ngày CT <span class="text-danger">*</span></label>
+                            <input type="date" name="NgayCT" class="form-control"
+                                   value="@Model.NgayCT?.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Mã CT</label>
+                            <input name="MaCT" class="form-control" value="@(Model.MaCT ?? "BH")" maxlength="10" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">HTTT</label>
+                            <select name="HTTT" class="form-select">
+                                <option value="TM" selected="@(Model.HTTT == "TM" ? "selected" : null)">Tiền mặt</option>
+                                <option value="CK" selected="@(Model.HTTT == "CK" ? "selected" : null)">Chuyển khoản</option>
+                                <option value="TM+CK" selected="@(Model.HTTT == "TM+CK" ? "selected" : null)">TM + CK</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Khách hàng</label>
+                            <select name="MaKH" id="selMaKH" class="form-select" onchange="fillKHInfo(this)">
+                                <option value="">-- Chọn KH --</option>
+                                @foreach (var kh in dmkhList)
+                                {
+                                    <option value="@kh.Value" selected="@(kh.Value == Model.MaKH ? "selected" : null)">@kh.Text</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">TK Nợ thanh toán</label>
+                            <select name="TKNoThanhToan" class="form-select">
+                                <option value="">-- Chọn TK --</option>
+                                @foreach (var tk in dmtkList)
+                                {
+                                    <option value="@tk.Value" selected="@(tk.Value == Model.TKNoThanhToan ? "selected" : null)">@tk.Text</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Hạn TT (ngày)</label>
+                            <input type="number" name="HanTT" class="form-control" value="@Model.HanTT" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">TK Có doanh thu</label>
+                            <select name="TKCoDoanhThu" class="form-select">
+                                <option value="">-- Chọn TK --</option>
+                                @foreach (var tk in dmtkList)
+                                { <option value="@tk.Value" selected="@(tk.Value == Model.TKCoDoanhThu ? "selected" : null)">@tk.Text</option> }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">TK Có thuế</label>
+                            <select name="TKCoThue" class="form-select">
+                                <option value="">-- Chọn TK --</option>
+                                @foreach (var tk in dmtkList)
+                                { <option value="@tk.Value" selected="@(tk.Value == Model.TKCoThue ? "selected" : null)">@tk.Text</option> }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">TK Chiết khấu</label>
+                            <select name="TKChietKhau" class="form-select">
+                                <option value="">-- Chọn TK --</option>
+                                @foreach (var tk in dmtkList)
+                                { <option value="@tk.Value" selected="@(tk.Value == Model.TKChietKhau ? "selected" : null)">@tk.Text</option> }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Thuế suất (%)</label>
+                            <input type="number" name="ThueSuat" id="ThueSuat" class="form-control" step="0.01"
+                                   value="@Model.ThueSuat" oninput="calcTotals()" />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Diễn giải</label>
+                            <input name="DienGiai" class="form-control" value="@Model.DienGiai" maxlength="50" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHI TIẾT HÀNG HÓA -->
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
+                    <span><i class="fas fa-list me-1"></i> Chi tiết hàng hóa</span>
+                    <button type="button" class="btn btn-sm btn-outline-success" onclick="addRow()">
+                        <i class="fas fa-plus me-1"></i> Thêm dòng
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-bordered mb-0" id="tblChiTiet">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width:30px">#</th>
+                                    <th style="width:200px">Mã hàng hóa</th>
+                                    <th>Tên hàng</th>
+                                    <th style="width:70px">ĐVT</th>
+                                    <th style="width:100px">Số lượng</th>
+                                    <th style="width:120px">Đơn giá</th>
+                                    <th style="width:130px">Thành tiền</th>
+                                    <th style="width:40px"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="chiTietBody">
+                                <!-- Các dòng chi tiết được thêm qua JS -->
+                            </tbody>
+                            <tfoot class="table-light fw-bold">
+                                <tr>
+                                    <td colspan="6" class="text-end">Tiền hàng (doanh thu):</td>
+                                    <td class="text-end" id="lblTienDT">0</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" class="text-end">Tiền chiết khấu:</td>
+                                    <td class="text-end">
+                                        <input type="number" name="TienCK" id="TienCK" class="form-control form-control-sm text-end"
+                                               value="0" step="1000" oninput="calcTotals()" />
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" class="text-end">Tiền thuế:</td>
+                                    <td class="text-end" id="lblTienThue">0</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" class="text-end text-success fs-6">Tổng thanh toán:</td>
+                                    <td class="text-end text-success fs-6" id="lblTongTT">0</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden fields for computed values -->
+    <input type="hidden" name="TienDoanhThu"  id="hTienDT"    value="0" />
+    <input type="hidden" name="TienThue"      id="hTienThue"  value="0" />
+    <input type="hidden" name="TienThanhToan" id="hTongTT"    value="0" />
+    <input type="hidden" name="TyLeCK"        value="0" />
+
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save me-1"></i> Lưu hóa đơn
+        </button>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Quay lại
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+// Danh sách MaHH → {TenHH, DVT}
+const mahhData = {
+    @foreach (var item in mahhList)
+    {
+        var parts = item.Text.Split(" - ");
+        var tenHH = parts.Length > 1 ? parts[1] : "";
+        <text>"@item.Value": { ten: "@Html.Raw(tenHH)", dvt: "" }, </text>
+    }
+};
+const dvtData = {
+    @foreach (var item in dvtList)
+    { <text>"@item.Value": "@item.Text", </text> }
+};
+
+let rowCount = 0;
+
+function addRow(maHH='', tenHH='', dvt='', sl='', dg='', tt='') {
+    rowCount++;
+    const idx = rowCount;
+    const mahhOpts = `<option value="">-- Chọn --</option>` +
+        Object.entries(mahhData).map(([v,d]) =>
+            `<option value="${v}" ${v===maHH?'selected':''}>${v} - ${d.ten}</option>`
+        ).join('');
+
+    const row = document.createElement('tr');
+    row.id = 'row_' + idx;
+    row.innerHTML = `
+        <td class="text-center">${idx}</td>
+        <td>
+            <select name="MaHH" class="form-select form-select-sm" onchange="onMaHHChange(this,${idx})">
+                ${mahhOpts}
+            </select>
+        </td>
+        <td><input type="text" class="form-control form-control-sm" id="tenHH_${idx}" value="${tenHH}" readonly /></td>
+        <td><input type="text" class="form-control form-control-sm" id="dvt_${idx}"   value="${dvt}"   readonly style="width:60px" /></td>
+        <td><input type="number" name="SoLuong"   class="form-control form-control-sm text-end" value="${sl}" step="1"    oninput="calcRow(${idx})" /></td>
+        <td><input type="number" name="DonGia"    class="form-control form-control-sm text-end" value="${dg}" step="1000" oninput="calcRow(${idx})" /></td>
+        <td><input type="number" name="ThanhTien" class="form-control form-control-sm text-end" id="tt_${idx}" value="${tt}" readonly /></td>
+        <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="removeRow('row_${idx}')"><i class="fas fa-times"></i></button></td>
+    `;
+    document.getElementById('chiTietBody').appendChild(row);
+    if (maHH) setMaHHInfo(idx, maHH);
+}
+
+function onMaHHChange(sel, idx) {
+    setMaHHInfo(idx, sel.value);
+}
+
+function setMaHHInfo(idx, maHH) {
+    document.getElementById('tenHH_' + idx).value = mahhData[maHH]?.ten || '';
+    document.getElementById('dvt_' + idx).value   = dvtData[maHH] || '';
+}
+
+function calcRow(idx) {
+    const row  = document.getElementById('row_' + idx);
+    const sl   = parseFloat(row.querySelector('[name=SoLuong]').value)   || 0;
+    const dg   = parseFloat(row.querySelector('[name=DonGia]').value)    || 0;
+    const tt   = sl * dg;
+    document.getElementById('tt_' + idx).value = tt.toFixed(0);
+    calcTotals();
+}
+
+function calcTotals() {
+    let tienDT = 0;
+    document.querySelectorAll('[name=ThanhTien]').forEach(el => {
+        tienDT += parseFloat(el.value) || 0;
+    });
+    const thue    = parseFloat(document.getElementById('ThueSuat').value) || 0;
+    const ck      = parseFloat(document.getElementById('TienCK').value)   || 0;
+    const tienThue = tienDT * thue / 100;
+    const tongTT  = tienDT - ck + tienThue;
+
+    document.getElementById('lblTienDT').textContent   = tienDT.toLocaleString('vi-VN');
+    document.getElementById('lblTienThue').textContent = tienThue.toLocaleString('vi-VN');
+    document.getElementById('lblTongTT').textContent   = tongTT.toLocaleString('vi-VN');
+
+    document.getElementById('hTienDT').value   = tienDT.toFixed(0);
+    document.getElementById('hTienThue').value = tienThue.toFixed(0);
+    document.getElementById('hTongTT').value   = tongTT.toFixed(0);
+}
+
+function removeRow(rowId) {
+    document.getElementById(rowId)?.remove();
+    calcTotals();
+}
+
+// Thêm 1 dòng mặc định khi tải trang
+addRow();
+</script>
+}

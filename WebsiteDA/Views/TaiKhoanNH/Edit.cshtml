@@ -1,0 +1,43 @@
+﻿@model VPWebsiteMVC.Models.TaiKhoanNH
+
+<div class="container mt-4">
+    <h2 class="text-primary">Sửa Thông Tin Tài Khoản NH</h2>
+
+    <form method="post" class="mt-3">
+        <input type="hidden" name="SoTKNH" value="@Model.SoTKNH" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Số Tài Khoản NH:</label>
+                    <input type="text" class="form-control" value="@Model.SoTKNH" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Chủ Tài Khoản:</label>
+                    <input type="text" name="ChuTaiKhoan" class="form-control" value="@Model.ChuTaiKhoan" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Chi Nhánh:</label>
+                    <input type="text" name="ChiNhanh" class="form-control" value="@Model.ChiNhanh" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mã Ngân Hàng:</label>
+                    <input type="text" name="MaNH" class="form-control" value="@Model.MaNH" />
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Lưu
+        </button>
+        <a href="@Url.Action("Index", "TaiKhoanNH")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

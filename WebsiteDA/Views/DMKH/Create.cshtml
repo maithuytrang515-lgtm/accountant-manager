@@ -1,0 +1,50 @@
+@model VPWebsiteMVC.Models.DMKH
+
+<div class="container mt-4">
+    <h2 class="text-primary">Thêm mới Khách Hàng / Đối Tượng</h2>
+
+    <form method="post" class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mã ĐT:</label>
+                    <input type="text" name="MaKH" class="form-control" placeholder="Nhập mã đối tượng" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tên ĐT:</label>
+                    <input type="text" name="TenKH" class="form-control" placeholder="Nhập tên đối tượng" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Địa Chỉ:</label>
+                    <input type="text" name="DiaChi" class="form-control" placeholder="Nhập địa chỉ" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email:</label>
+                    <input type="email" name="Email" class="form-control" placeholder="Nhập email" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Điện Thoại:</label>
+                    <input type="text" name="DienThoai" class="form-control" placeholder="Nhập số điện thoại" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mã Số Thuế:</label>
+                    <input type="text" name="MaSoThue" class="form-control" placeholder="Nhập mã số thuế" />
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Thêm
+        </button>
+        <a href="@Url.Action("Index", "DMKH")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

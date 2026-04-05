@@ -1,0 +1,62 @@
+@model VPWebsiteMVC.Models.DMKH
+
+<div class="container mt-4">
+    <h2 class="text-primary">Sửa Thông Tin Khách Hàng / Đối Tượng</h2>
+
+    <form method="post" class="mt-3">
+        <!-- Giữ giá trị của MaKH khi sửa -->
+        <input type="hidden" name="MaKH" value="@Model.MaKH" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Mã NCC -->
+                <div class="mb-3">
+                    <label class="form-label">Mã ĐT:</label>
+                    <input type="text" class="form-control" value="@Model.MaKH" disabled />
+                </div>
+
+                <!-- Tên NCC -->
+                <div class="mb-3">
+                    <label class="form-label">Tên ĐT:</label>
+                    <input type="text" name="TenKH" class="form-control" value="@Model.TenKH" required />
+                </div>
+
+                <!-- Địa chỉ -->
+                <div class="mb-3">
+                    <label class="form-label">Địa Chỉ:</label>
+                    <input type="text" name="DiaChi" class="form-control" value="@Model.DiaChi" />
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label">Email:</label>
+                    <input type="email" name="Email" class="form-control" value="@Model.Email" />
+                </div>
+
+                <!-- Số điện thoại -->
+                <div class="mb-3">
+                    <label class="form-label">Số Điện Thoại:</label>
+                    <input type="text" name="DienThoai" class="form-control" value="@Model.DienThoai" />
+                </div>
+
+                <!-- Mã số thuế -->
+                <div class="mb-3">
+                    <label class="form-label">Mã Số Thuế:</label>
+                    <input type="text" name="MaSoThue" class="form-control" value="@Model.MaSoThue" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Nút Lưu -->
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Lưu
+        </button>
+        <!-- Quay lại -->
+        <a href="@Url.Action("Index", "DMKH")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Hủy
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

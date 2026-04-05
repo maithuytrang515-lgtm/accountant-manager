@@ -1,0 +1,231 @@
+@model VPWebsiteMVC.Models.HoaDonMuaHang
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Thêm Hóa Đơn Mua Hàng</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Số chứng từ:</label>
+                                    <input asp-for="SoCT" class="form-control" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Ngày chứng từ:</label>
+                                    <input asp-for="NgayCT" type="date" class="form-control" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Mã KH/NCC:</label>
+                                    <select asp-for="MaKH" class="form-select" asp-items="ViewBag.DMKHList">
+                                        <option value="">-- Chọn KH/NCC --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Hình thức thanh toán:</label>
+                                    <select asp-for="HTTT" class="form-select">
+                                        <option value="">-- Chọn hình thức --</option>
+                                        <option value="Tiền mặt">Tiền mặt</option>
+                                        <option value="Chuyển khoản">Chuyển khoản</option>
+                                        <option value="Thẻ tín dụng">Thẻ tín dụng</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">TK Nợ hàng:</label>
+                                    <select asp-for="TKNoHang" class="form-select" asp-items="ViewBag.DMTKList">
+                                        <option value="">-- Chọn tài khoản --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">TK Nợ thuế:</label>
+                                    <select asp-for="TKNoThue" class="form-select" asp-items="ViewBag.DMTKList">
+                                        <option value="">-- Chọn tài khoản --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">TK Có thanh toán:</label>
+                                    <select asp-for="TKCoThanhToan" class="form-select" asp-items="ViewBag.DMTKList">
+                                        <option value="">-- Chọn tài khoản --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">TK Chiết khấu:</label>
+                                    <select asp-for="TKChietKhau" class="form-select" asp-items="ViewBag.DMTKList">
+                                        <option value="">-- Chọn tài khoản --</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Diễn giải:</label>
+                            <textarea asp-for="DienGiai" class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="text-primary">Thông Tin Tài Chính</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label class="form-label">Tiền hàng:</label>
+                                <input asp-for="TienHang" class="form-control" id="TienHang" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Thuế suất (%):</label>
+                                <input asp-for="ThueSuat" class="form-control" id="ThueSuat" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tiền thuế:</label>
+                                <input asp-for="TienThue" class="form-control" id="TienThue" readonly />
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Tỷ lệ chiết khấu (%):</label>
+                                <input asp-for="TyLeCK" class="form-control" id="TyLeCK" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tiền chiết khấu:</label>
+                                <input asp-for="TienCK" class="form-control" id="TienCK" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tiền thanh toán:</label>
+                                <input asp-for="TienThanhToan" class="form-control" id="TienThanhToan" readonly />
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="text-secondary">Chi Tiết Hóa Đơn</h5>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr class="table-dark text-center">
+                                    <th>Thông tin hàng hóa</th>
+                                    <th>Số lượng</th>
+                                    <th>Đơn giá</th>
+                                    <th>Thành tiền</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="chiTietContainer">
+                                <tr>
+                                    <td>
+                                        <select name="ChiTietHoaDon[0].MaHH" class="form-select" asp-items="ViewBag.DVTList">
+                                            <option value="">-- Chọn hàng hoá --</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" name="ChiTietHoaDon[0].SoLuong" class="form-control soLuong" min="1" required /></td>
+                                    <td><input type="number" name="ChiTietHoaDon[0].DonGia" class="form-control donGia" min="0" required /></td>
+                                    <td><input type="number" name="ChiTietHoaDon[0].ThanhTien" class="form-control thanhTien" readonly /></td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-danger removeRow"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <button type="button" id="addRow" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Thêm dòng
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Lưu hóa đơn
+                        </button>
+                        <a href="@Url.Action("Index", "HoaDonMuaHang")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Hủy
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let index = 1;
+
+    // Lấy tất cả options của hàng hóa ở dòng đầu tiên
+    let dvtOptions = document.querySelector('#chiTietContainer select')?.innerHTML || '';
+
+    function updateTotal() {
+        let total = 0;
+        document.querySelectorAll("#chiTietContainer tr").forEach(row => {
+            let soLuong = parseFloat(row.querySelector(".soLuong")?.value) || 0;
+            let donGia = parseFloat(row.querySelector(".donGia")?.value) || 0;
+            let thanhTien = soLuong * donGia;
+            row.querySelector(".thanhTien").value = thanhTien.toFixed(2);
+            total += thanhTien;
+        });
+        document.getElementById("TienHang").value = total.toFixed(2);
+        calculateFinalAmount();
+    }
+
+    function calculateFinalAmount() {
+        let tienHang = parseFloat(document.getElementById("TienHang").value) || 0;
+        let thueSuat = parseFloat(document.getElementById("ThueSuat").value) || 0;
+        let tyLeCK = parseFloat(document.getElementById("TyLeCK").value) || 0;
+
+        let tienThue = (tienHang * thueSuat) / 100;
+        let tienCK = (tienHang * tyLeCK) / 100;
+        let tienThanhToan = tienHang + tienThue - tienCK;
+
+        document.getElementById("TienThue").value = tienThue.toFixed(2);
+        document.getElementById("TienCK").value = tienCK.toFixed(2);
+        document.getElementById("TienThanhToan").value = tienThanhToan.toFixed(2);
+    }
+
+    function addNewRow() {
+        let container = document.getElementById("chiTietContainer");
+        let newRow = document.createElement("tr");
+
+        newRow.innerHTML = `
+            <td>
+                <select name="ChiTietHoaDon[${index}].MaHH" class="form-select" required>
+                    ${dvtOptions}
+                </select>
+            </td>
+            <td><input type="number" name="ChiTietHoaDon[${index}].SoLuong" class="form-control soLuong" min="1" required /></td>
+            <td><input type="number" name="ChiTietHoaDon[${index}].DonGia" class="form-control donGia" min="0" required /></td>
+            <td><input type="number" name="ChiTietHoaDon[${index}].ThanhTien" class="form-control thanhTien" readonly /></td>
+            <td class="text-center">
+                <button type="button" class="btn btn-danger removeRow"><i class="fas fa-trash"></i></button>
+            </td>
+        `;
+
+        container.appendChild(newRow);
+
+        // Gán sự kiện tự động tính lại
+        newRow.querySelector(".soLuong").addEventListener("input", updateTotal);
+        newRow.querySelector(".donGia").addEventListener("input", updateTotal);
+
+        index++;
+    }
+
+    // Sự kiện thêm dòng
+    document.getElementById("addRow").addEventListener("click", addNewRow);
+
+    // Sự kiện xóa dòng
+    document.getElementById("chiTietContainer").addEventListener("click", function (event) {
+        if (event.target.classList.contains("removeRow") || event.target.closest(".removeRow")) {
+            event.target.closest("tr").remove();
+            updateTotal();
+        }
+    });
+
+    // Tính toán ban đầu
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".soLuong, .donGia").forEach(input => {
+            input.addEventListener("input", updateTotal);
+        });
+    });
+
+    document.getElementById("ThueSuat").addEventListener("input", calculateFinalAmount);
+    document.getElementById("TyLeCK").addEventListener("input", calculateFinalAmount);
+</script>

@@ -1,0 +1,45 @@
+﻿@model VPWebsiteMVC.Models.DMTK
+
+<div class="container mt-4">
+    <h2 class="text-primary">Sửa Thông Tin Tài Khoản</h2>
+
+    <form method="post" class="mt-3">
+        <input type="hidden" name="MaTK" value="@Model.MaTK" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mã Tài Khoản:</label>
+                    <input type="text" class="form-control" value="@Model.MaTK" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tên Tài Khoản:</label>
+                    <input type="text" name="TenTK" class="form-control" value="@Model.TenTK" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tài Khoản Cấp Trên:</label>
+                    <input type="text" name="TKCapTren" class="form-control" value="@Model.TKCapTren" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Cấp Tài Khoản:</label>
+                    <input type="number" name="CapTK" class="form-control" value="@Model.CapTK" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Nút Lưu -->
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Lưu
+        </button>
+        <!-- Quay lại -->
+        <a href="@Url.Action("Index", "DMTK")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Hủy
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

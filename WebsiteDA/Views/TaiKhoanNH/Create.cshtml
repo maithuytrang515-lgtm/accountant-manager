@@ -1,0 +1,47 @@
+﻿@model VPWebsiteMVC.Models.TaiKhoanNH
+
+<div class="container mt-4">
+    <h2 class="text-primary">Thêm Mới Tài Khoản NH</h2>
+
+    <form method="post" class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Số Tài Khoản NH:</label>
+                    <input type="text" name="SoTKNH" class="form-control" placeholder="Nhập số tài khoản" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Chủ Tài Khoản:</label>
+                    <input type="text" name="ChuTaiKhoan" class="form-control" placeholder="Nhập chủ tài khoản" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Chi Nhánh:</label>
+                    <input type="text" name="ChiNhanh" class="form-control" placeholder="Nhập chi nhánh" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mã Ngân Hàng:</label>
+                    <select name="MaNH" class="form-control">
+                        <option value="" disabled selected>Chọn mã ngân hàng</option>
+                        @foreach (var item in ViewBag.NganHangList as List<SelectListItem>)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Thêm
+        </button>
+        <a href="@Url.Action("Index", "TaiKhoanNH")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

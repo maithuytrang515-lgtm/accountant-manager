@@ -1,0 +1,46 @@
+@model VPWebsiteMVC.Models.PhieuTC
+
+    <h2 class="text-primary mb-4">Chi Tiết Phiếu Chi</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <p><strong>Số Chứng Từ:</strong> @Model.SoCT</p>
+            <p><strong>Ngày Chứng Từ:</strong> @Model.NgayCT?.ToString("dd/MM/yyyy")</p>
+        <p>
+            <strong>Nhà Cung Cấp:</strong>
+            @((ViewBag.DMKHList as List<SelectListItem>)?.FirstOrDefault(x => x.Value == Model.MaKH)?.Text)
+        </p>
+        </div>
+
+        <div class="col-md-6">
+            <p><strong>Người Giao Dịch:</strong> @Model.NguoiGD</p>
+            <p><strong>Lý Do Chi:</strong> @Model.LyDo</p>
+        </div>
+    </div>
+
+    <hr />
+
+    <h5 class="text-danger">Chi Tiết Hạch Toán</h5>
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr class="text-center">
+                <th>Tài Khoản Nợ</th>
+                <th>Tài Khoản Có</th>
+                <th>Số Tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="text-center">
+                <td>@Model.CTPhieu?.TKNo</td>
+                <td>@Model.CTPhieu?.TKCo</td>
+                <td>@(Model.CTPhieu?.SoTien.HasValue == true ? string.Format("{0:N0}", Model.CTPhieu.SoTien) : "")</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="@Url.Action("Index", "PhieuChi")" class="btn btn-secondary mt-3">
+        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+    </a>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

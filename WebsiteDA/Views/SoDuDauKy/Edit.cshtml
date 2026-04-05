@@ -1,0 +1,38 @@
+﻿@model VPWebsiteMVC.Models.SoDuDauKy
+
+<div class="container mt-4">
+    <h2 class="text-primary">Sửa Số Dư Đầu Kỳ</h2>
+
+    <form method="post" class="mt-3">
+        <input type="hidden" name="MaTK" value="@Model.MaTK" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mã TK:</label>
+                    <input type="text" class="form-control" value="@Model.MaTK" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Dư Nợ:</label>
+                    <input type="number" name="DuNo" class="form-control" value="@Model.DuNo" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Dư Có:</label>
+                    <input type="number" name="DuCo" class="form-control" value="@Model.DuCo" />
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Lưu
+        </button>
+        <a href="@Url.Action("Index", "SoDuDauKy")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

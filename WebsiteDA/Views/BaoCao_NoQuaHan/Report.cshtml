@@ -1,0 +1,132 @@
+@model List<VPWebsiteMVC.Models.BaoCao_NoQuaHan>
+
+@{
+    ViewBag.Title = "Báo cáo nợ quá hạn";
+}
+<div class="container mt-4">
+    <!-- Header với Logo và Tên công ty + Mẫu số bên phải -->
+    <div class="d-flex justify-content-between align-items-start mb-1" style="gap: 20px;">
+        <div class="d-flex align-items-center">
+            <img src="~/images/logo-hymetco.png" style="height: 35px; margin-right: 10px;" alt="Logo">
+            <span class="">CÔNG TY CỔ PHẦN THIẾT BỊ KHÍ TƯỢNG THỦY VĂN VÀ MÔI TRƯỜNG VIỆT NAM</span>
+        </div>
+        <div class="text-end small" style="white-space: nowrap;">
+            <strong>Mẫu số S10- DN</strong><br />
+            <em>
+                Ban hành kèm theo Thông tư số<br />
+                200/2014/TT-BTC ngày<br />
+                22/12/2014 của Bộ Tài chính
+            </em>
+        </div>
+    </div>
+</div>
+
+    <!-- Tiêu đề báo cáo -->
+    <h2 class="text-center mt-4">BÁO CÁO NỢ QUÁ HẠN</h2>
+    <h5 class="text-center">
+        Từ ngày: <b>@Model.FirstOrDefault()?.TuNgay.ToString("dd/MM/yyyy")</b>
+        đến ngày: <b>@Model.FirstOrDefault()?.DenNgay.ToString("dd/MM/yyyy")</b>
+    </h5>
+
+    <!-- Mã tài khoản và tên tài khoản -->
+    <h6 class="text-center mt-2">
+        Tên tài khoản: <b>@ViewBag.MaTK - </b> <b>Phải trả cho người bán</b>
+    </h6>
+
+    <!-- Tạo bảng với các cột thông tin -->
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered table-hover">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>Mã KH/NCC</th>
+                    <th>Tên KH/NCC</th>
+                    <th>Nợ cuối kỳ</th>
+                    <th>Có cuối kỳ</th>
+                    <th>Nợ quá hạn</th>
+                </tr>
+            </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-center">@item.MaKH</td>
+                        <td>@item.TenKH</td>
+                        <td class="text-end">@item.TTNoCuoi.ToString("N0")</td>
+                        <td class="text-end">@item.TTCoCuoi.ToString("N0")</td>
+                        <td class="text-end">@item.NoQuaHan.ToString("N0")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td class="text-center">---</td>
+                    <td>---</td>
+                    <td class="text-end">0</td>
+                    <td class="text-end">0</td>
+                    <td class="text-end">0</td>
+                </tr>
+            }
+        </tbody>
+        </table>
+    </div>
+
+        <!-- Ngày tháng năm -->
+    <div class="text-end mt-5 mb-3 pe-5">
+        <i>Ngày ...... tháng ...... năm ......</i>
+    </div>
+
+    <!-- Ký và thông tin người lập -->
+    <div class="row mt-5">
+        <div class="col-4 text-center">
+            <h5>Người lập báo cáo</h5>
+            <p>(Ký và ghi rõ họ tên)</p>
+        </div>
+        <div class="col-4 text-center">
+            <h5>Kế toán trưởng</h5>
+            <p>(Ký và ghi rõ họ tên)</p>
+        </div>
+        <div class="col-4 text-center">
+            <h5>Giám đốc</h5>
+            <p>(Ký và đóng dấu)</p>
+        </div>
+    </div>
+
+    <!-- Nút in báo cáo -->
+    <div class="text-center mt-4">
+        <button onclick="window.print()" class="btn btn-primary">
+            <i class="bi bi-printer"></i> In báo cáo
+        </button>
+    </div>
+</div>
+
+<!-- Print-specific styles -->
+<style>
+    @@media print {
+        /* Ẩn thanh menu (navbar) khi in */
+        nav, footer, .navbar, .btn-primary
+
+    {
+        display: none !important;
+    }
+
+    /* Hiển thị lại phần cần thiết khi in */
+    .print-container, .print-container * {
+        visibility: visible;
+    }
+
+    /* Cải thiện bố cục khi in */
+    .table {
+        width: 100%;
+    }
+
+    /* Thêm cỡ chữ nhỏ cho phần mã tài khoản và tên tài khoản khi in */
+    h6 {
+        font-size: 12px;
+        margin-top: 20px;
+    }
+
+    }
+</style>

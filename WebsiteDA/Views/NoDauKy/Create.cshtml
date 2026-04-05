@@ -1,0 +1,45 @@
+@model VPWebsiteMVC.Models.NoDauKy
+
+<div class="container mt-4">
+    <h2 class="text-primary">Thêm Mới Nợ Đầu Kỳ</h2>
+
+    <form method="post" class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mã TK:</label>
+                    <select class="form-select" name="MaTK" asp-items="ViewBag.DMTKList" required>
+                        <option value="">-- Chọn tài khoản --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mã NCC:</label>
+                    <select class="form-select" name="MaKH" asp-items="ViewBag.DMKHList" required>
+                        <option value="">-- Chọn KH/NCC --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Dư Nợ:</label>
+                    <input type="number" name="DuNo" class="form-control" placeholder="Nhập số dư nợ" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Dư Có:</label>
+                    <input type="number" name="DuCo" class="form-control" placeholder="Nhập số dư có" required />
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Thêm
+        </button>
+        <a href="@Url.Action("Index", "NoDauKy")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

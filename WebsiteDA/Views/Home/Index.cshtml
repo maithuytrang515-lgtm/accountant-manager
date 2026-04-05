@@ -1,0 +1,126 @@
+@{
+    ViewData["Title"] = "Báo cáo kế toán công nợ của Công ty Cổ phần Thiết bị Khí tượng Thủy văn và Môi trường Việt Nam";
+}
+
+<h2 style="text-align: center; margin-bottom: 15px; font-size: 20px;">Báo cáo nhanh kế toán công nợ tại Công ty Cổ phần Thiết bị Khí tượng Thủy văn và Môi trường Việt Nam</h2>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px;">
+
+    <!-- Báo cáo phát sinh 3 tháng gần nhất -->
+    <div style="width: 45%; transform: scale(0.9);">
+        <h4 style="text-align: center; font-size: 15px;">Theo dõi phát sinh 3 tháng gần nhất (Biểu đồ Cột)</h4>
+        <div id="barChartMuaHang" style="min-height: 220px;"></div>
+    </div>
+
+    <div style="width: 45%; transform: scale(0.9);">
+        <h4 style="text-align: center; font-size: 15px;">Theo dõi phát sinh 3 tháng gần nhất (Biểu đồ Tròn)</h4>
+        <div id="pieChartMuaHang" style="min-height: 220px;"></div>
+    </div>
+
+    <!-- Báo cáo tổng hợp công nợ phải trả theo tháng -->
+    <div style="width: 45%; transform: scale(0.9);">
+        <h4 style="text-align: center; font-size: 15px;">Báo cáo tổng hợp công nợ phải trả theo tháng</h4>
+        <div id="lineChartCongNo" style="min-height: 220px;"></div>
+    </div>
+
+    <!-- Báo cáo công nợ theo nhà cung cấp -->
+    <div style="width: 45%; transform: scale(0.9);">
+        <h4 style="text-align: center; font-size: 15px;">Báo cáo công nợ phải trả theo nhà cung cấp</h4>
+        <div id="barHorizontalTop5NCC" style="min-height: 220px;"></div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // 🔹 Báo cáo mua hàng 3 tháng gần nhất
+        fetch('/Home/GetBaoCaoNhanh')
+            .then(response => response.json())
+            .then(data => {
+                var thangLabels = data.map(item => item.thang);
+                var tienHangValues = data.map(item => item.tienHang / 1_000_000);
+
+                var barOptions = {
+                    series: [{ name: 'Tiền Hàng', data: tienHangValues }],
+                    chart: { type: 'bar', height: 220 },
+                    xaxis: { categories: thangLabels },
+                    yaxis: {
+                        labels: {
+                            formatter: val => val.toLocaleString('vi-VN') + " triệu"
+                        }
+                    },
+                    tooltip: { y: { formatter: val => val.toLocaleString('vi-VN') + " triệu" }},
+                    dataLabels: { enabled: true, formatter: val => val.toLocaleString('vi-VN') + " triệu" }
+                };
+                new ApexCharts(document.querySelector("#barChartMuaHang"), barOptions).render();
+
+                var pieOptions = {
+                    series: tienHangValues,
+                    chart: { type: 'pie', height: 220 },
+                    labels: thangLabels,
+                    tooltip: { y: { formatter: val => val.toLocaleString('vi-VN') + " triệu" }},
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function (val) {
+                            return val.toFixed(1) + "%";
+                        }
+                    }
+                };
+                new ApexCharts(document.querySelector("#pieChartMuaHang"), pieOptions).render();
+            });
+
+        // 🔹 Báo cáo tổng hợp công nợ phải trả theo tháng
+        fetch('/Home/GetBaoCaoNhanh2')
+            .then(response => response.json())
+            .then(data => {
+                var thangLabels = data.map(item => item.thang);
+                var tongCongNoValues = data.map(item => item.tongCongNo / 1_000_000);
+
+                var lineOptions = {
+                    series: [{ name: 'Tổng Công Nợ Phải Trả', data: tongCongNoValues }],
+                    chart: { type: 'line', height: 220, zoom: { enabled: false } },
+                    xaxis: { categories: thangLabels },
+                    yaxis: {
+                        labels: {
+                            formatter: val => val.toLocaleString('vi-VN') + " triệu"
+                        }
+                    },
+                    tooltip: { y: { formatter: val => val.toLocaleString('vi-VN') + " triệu" }},
+                    dataLabels: { enabled: true, formatter: val => val.toLocaleString('vi-VN') + " triệu" },
+                    stroke: { curve: 'smooth' }
+                };
+                new ApexCharts(document.querySelector("#lineChartCongNo"), lineOptions).render();
+            });
+
+        // 🔹 Báo cáo công nợ theo nhà cung cấp
+        fetch('/Home/GetBaoCaoNhanh3')
+            .then(response => response.json())
+            .then(data => {
+                var nccLabels = data.map(item => item.tenNCC);
+                var congNoValues = data.map(item => item.congNo / 1_000_000);
+
+                var horizontalOptions = {
+                    series: [{ name: 'Công Nợ Phải Trả Còn Lại', data: congNoValues }],
+                    chart: { type: 'bar', height: 220 },
+                    plotOptions: { bar: { horizontal: true }},
+                    xaxis: {
+                        categories: nccLabels,
+                        labels: {
+                            formatter: val => val.toLocaleString('vi-VN') // Không cần ghi triệu ở tên NCC
+                        }
+                    },
+                    yaxis: {
+                        labels: {
+                            formatter: val => val.toLocaleString('vi-VN') + " triệu"
+                        }
+                    },
+                    tooltip: { y: { formatter: val => val.toLocaleString('vi-VN') + " triệu" }},
+                    dataLabels: { enabled: true, formatter: val => val.toLocaleString('vi-VN') + " triệu" }
+                };
+                new ApexCharts(document.querySelector("#barHorizontalTop5NCC"), horizontalOptions).render();
+            });
+
+    });
+</script>

@@ -1,0 +1,43 @@
+﻿@{
+    ViewBag.Title = "Báo cáo thuế GTGT đầu vào";
+}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Báo cáo thuế GTGT đầu vào</h2>
+    <div class="card shadow-lg p-4">
+        @using (Html.BeginForm("Index", "BaoCao_Thue", FormMethod.Post, new { @class = "row g-3" }))
+        {
+            <!-- Mục nhập từ ngày -->
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Từ ngày:</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    <input type="date" name="TuNgay" class="form-control" required />
+                </div>
+            </div>
+            <!-- Mục nhập đến ngày -->
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Đến ngày:</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    <input type="date" name="DenNgay" class="form-control" required />
+                </div>
+            </div>
+            <!-- Mục nhập mã tài khoản -->
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Mã tài khoản:</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                    <input type="text" name="MaTK" class="form-control" value="133" placeholder="Nhập mã tài khoản" required />
+                </div>
+            </div>
+            <!-- Nút submit để xem báo cáo -->
+            <div class="col-12 text-center">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-search"></i> Xem báo cáo
+                </button>
+            </div>
+        }
+    </div>
+</div>
+<!-- Load Bootstrap Icons nếu chưa có -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">

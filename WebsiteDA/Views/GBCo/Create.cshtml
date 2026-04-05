@@ -1,0 +1,83 @@
+@model VPWebsiteMVC.Models.GiayBao
+
+<div class="container mt-4">
+    <h2 class="text-primary">Thêm Mới Giấy Báo Có</h2>
+
+    <form method="post" class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+
+                <div class="mb-3">
+                    <label class="form-label">Số Chứng Từ:</label>
+                    <input type="text" name="SoCT" class="form-control" placeholder="Nhập số chứng từ" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ngày Chứng Từ:</label>
+                    <input type="date" name="NgayCT" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mã Nhà Cung Cấp:</label>
+                    <select name="MaKH" class="form-select" asp-items="ViewBag.DMKHList">
+                        <option value="">-- Chọn KH/NCC --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Lý do:</label>
+                    <input type="text" name="LyDo" class="form-control" />
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="mb-3">
+                    <label class="form-label">Tài Khoản Nợ:</label>
+                    <select name="CTPhieu.TKNo" class="form-select" asp-items="ViewBag.DMTKList">
+                        <option value="">-- Chọn tài khoản nợ --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tài Khoản Có:</label>
+                    <select name="CTPhieu.TKCo" class="form-select" asp-items="ViewBag.DMTKList">
+                        <option value="">-- Chọn tài khoản có --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Tiền:</label>
+                    <input type="number" name="CTPhieu.SoTien" class="form-control" placeholder="Nhập số tiền" />
+                </div>
+
+                <!-- Tài Khoản Ngân Hàng Đi -->
+                <div class="mb-3">
+                    <label class="form-label">Tài Khoản Ngân Hàng Đi:</label>
+                    <select name="SoTKNHDi" class="form-select" asp-items="ViewBag.TaiKhoanNHList">
+                        <option value="">-- Chọn tài khoản ngân hàng đi --</option>
+                    </select>
+                </div>
+
+                <!-- Tài Khoản Ngân Hàng Đến -->
+                <div class="mb-3">
+                    <label class="form-label">Tài Khoản Ngân Hàng Đến:</label>
+                    <select name="SoTKNHDen" class="form-select" asp-items="ViewBag.TaiKhoanNHList">
+                        <option value="">-- Chọn tài khoản ngân hàng đến --</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Thêm Giấy Báo
+        </button>
+        <a href="@Url.Action("Index", "GBCo")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

@@ -1,0 +1,30 @@
+﻿@model VPWebsiteMVC.Models.NganHang
+
+<div class="container mt-4">
+    <h2 class="text-primary">Thêm mới Ngân Hàng</h2>
+
+    <form method="post" class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mã NH:</label>
+                    <input type="text" name="MaNH" class="form-control" placeholder="Nhập mã ngân hàng" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tên NH:</label>
+                    <input type="text" name="TenNH" class="form-control" placeholder="Nhập tên ngân hàng" required />
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Thêm
+        </button>
+        <a href="@Url.Action("Index", "NganHang")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

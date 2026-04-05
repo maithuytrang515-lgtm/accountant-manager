@@ -1,0 +1,249 @@
+@model VPWebsiteMVC.Models.HoaDonMuaHang
+
+@{
+    ViewData["Title"] = "In Hóa Đơn Mua Hàng";
+
+    var ncc = (ViewBag.DMKHList as List<SelectListItem>)?.FirstOrDefault(x => x.Value == Model.MaKH);
+    var diaChi = (ViewBag.DiaChiList as List<SelectListItem>)?.FirstOrDefault(x => x.Value == Model.MaKH);
+    var dienThoai = (ViewBag.DienThoaiList as List<SelectListItem>)?.FirstOrDefault(x => x.Value == Model.MaKH);
+    var tenHHList = (ViewBag.MaHHList as List<SelectListItem>)?.ToDictionary(x => x.Value, x => x.Text) ?? new Dictionary<string, string>();
+    var dvtList = (ViewBag.DVTListOnly as List<SelectListItem>)?.ToDictionary(x => x.Value, x => x.Text) ?? new Dictionary<string, string>();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Hóa Đơn Mua Hàng - @Model.SoCT</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            margin: 20px;
+            background: #fff;
+        }
+
+        .invoice-container {
+            max-width: 800px;
+            margin: auto;
+            border: 1px solid #ddd;
+            padding: 30px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+            .header-logo img {
+                height: 35px;
+                margin-right: 10px;
+            }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .info-table, .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+            .info-table td {
+                padding: 4px 8px;
+            }
+
+            .detail-table th, .detail-table td {
+                border: 1px solid black;
+                padding: 6px;
+                text-align: center;
+            }
+
+        .total-section p {
+            margin: 4px 0;
+            font-weight: 600;
+        }
+
+        .footer-sign {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+            .footer-sign div {
+                width: 32%;
+            }
+
+        .btn-print {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 30px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        @@media print {
+            /* Ẩn các thành phần không cần in */
+            .btn-print, header, footer, nav, .navbar, .sidebar, .menu
+
+        {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            color: #000;
+        }
+
+        /* Container hóa đơn */
+        .invoice-container {
+            width: 100%; /* Trải full khổ in */
+            max-width: 100%; /* Không giới hạn chiều rộng */
+            margin: 0 auto;
+            padding: 0 20mm; /* Chừa 20mm hai bên lề cho đẹp */
+            box-sizing: border-box; /* Đảm bảo padding không làm bể layout */
+            border: none;
+            box-shadow: none;
+        }
+
+        /* Bảng chi tiết */
+        .detail-table th,
+        .detail-table td {
+            font-size: 13px;
+            padding: 6px 4px;
+        }
+
+        /* Thông tin tổng kết */
+        .total-section p {
+            font-size: 13px;
+            margin: 4px 0;
+        }
+
+        /* Phần chữ ký */
+        .footer-sign {
+            margin-top: 100px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+
+        <!-- Header -->
+        <div class="header-logo">
+            <img src="@Url.Content("~/images/logo4.png")" alt="Logo Công Ty" />
+            <div class="company-name">CÔNG TY CỔ PHẦN THIẾT BỊ KHÍ TƯỢNG THỦY VĂN VÀ MÔI TRƯỜNG VIỆT NAM</div>
+        </div>
+
+        <h2>HÓA ĐƠN MUA HÀNG</h2>
+
+        <!-- Thông tin chung -->
+        <table class="info-table">
+            <tr>
+                <td><strong>Số chứng từ:</strong> @Model.SoCT</td>
+                <td><strong>Ngày:</strong> @Model.NgayCT?.ToString("dd/MM/yyyy")</td>
+            </tr>
+            <tr>
+                <td><strong>Nhà cung cấp:</strong> @(ncc?.Text ?? Model.MaKH)</td>
+                <td><strong>Địa chỉ:</strong> @(diaChi?.Text ?? "")</td>
+            </tr>
+            <tr>
+                <td><strong>Điện thoại:</strong> @(dienThoai?.Text ?? "")</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="2"><strong>Diễn giải:</strong> @Model.DienGiai</td>
+            </tr>
+        </table>
+
+        <!-- Chi tiết hóa đơn -->
+        <table class="detail-table">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên hàng hóa</th>
+                    <th>Đơn vị tính</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.ChiTietHoaDon != null)
+                {
+                    int i = 1;
+                    foreach (var item in Model.ChiTietHoaDon)
+                    {
+                        var tenHH = tenHHList.ContainsKey(item.MaHH) ? tenHHList[item.MaHH] : item.MaHH;
+                        var dvt = dvtList.ContainsKey(item.MaHH) ? dvtList[item.MaHH] : "";
+
+                        <tr>
+                            <td>@i</td>
+                            <td>@tenHH</td>
+                            <td>@dvt</td>
+                            <td class="text-end">@item.SoLuong?.ToString("N2")</td>
+                            <td class="text-end">@item.DonGia?.ToString("N0")</td>
+                            <td class="text-end">@((item.SoLuong * item.DonGia)?.ToString("N0"))</td>
+                        </tr>
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+
+        <!-- Tổng kết -->
+        <div class="total-section">
+            <table style="width: 100%;">
+                <tr>
+                    <td><strong>Tổng tiền hàng:</strong> @Model.TienHang?.ToString("N0") VNĐ</td>
+                    <td><strong>Thuế suất:</strong> @Model.ThueSuat?.ToString("N2")%</td>
+                </tr>
+                <tr>
+                    <td><strong>Tiền thuế:</strong> @Model.TienThue?.ToString("N0") VNĐ</td>
+                    <td><strong>Chiết khấu:</strong> @Model.TyLeCK?.ToString("N2")%</td>
+                </tr>
+                <tr>
+                    <td><strong>Tiền chiết khấu:</strong> @Model.TienCK?.ToString("N0") VNĐ</td>
+                    <td><strong>Thành tiền thanh toán:</strong> @Model.TienThanhToan?.ToString("N0") VNĐ</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Chữ ký -->
+        <div class="footer-sign" style="margin-top: 23px;">
+            <!-- Tăng thêm margin-top để có chỗ ký lớn hơn -->
+            <div>
+                <strong>Người lập phiếu</strong><br />
+                (Ký, họ tên)
+                <div style="height: 80px;"></div> <!-- Khoảng trắng để ký -->
+            </div>
+            <div>
+                <strong>Kế toán trưởng</strong><br />
+                (Ký, họ tên)
+                <div style="height: 80px;"></div> <!-- Khoảng trắng để ký -->
+            </div>
+            <div>
+                <strong>Giám đốc</strong><br />
+                (Ký, họ tên, đóng dấu)
+                <div style="height: 80px;"></div> <!-- Khoảng trắng để ký -->
+            </div>
+        </div>
+
+        <!-- Button in -->
+        <button class="btn-print" onclick="window.print()">In Hóa Đơn</button>
+
+    </div>
+</body>
+</html>

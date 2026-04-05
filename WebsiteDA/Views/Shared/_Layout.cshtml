@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kế Toán Công Nợ</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/VPWebsiteMVC.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* ========================================
+           LÝ DO: Toàn bộ CSS layout được đặt ở đây
+           để dễ bảo trì, không phụ thuộc file site.css
+        ======================================== */
+        body { background-color: #f5f6fa; }
+
+        /* --- Top Navbar --- */
+        .navbar-top {
+            background: linear-gradient(135deg, #0056b3 0%, #5cb85c 100%);
+            padding: 0 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        .navbar-top .navbar-brand img { height: 32px; }
+        .navbar-top .navbar-brand span {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Nav Items --- */
+        .navbar-top .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.85rem 0.9rem !important;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-top .nav-link:hover,
+        .navbar-top .nav-link.active {
+            color: #fff !important;
+            background: rgba(255,255,255,0.12);
+            border-radius: 4px;
+        }
+        .navbar-top .nav-link i { margin-right: 4px; font-size: 0.8rem; }
+
+        /* --- Dropdown Menu --- */
+        .navbar-top .dropdown-menu {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            padding: 6px;
+            min-width: 220px;
+            background: #fff;
+        }
+        .navbar-top .dropdown-item {
+            border-radius: 6px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.85rem;
+            color: #2c3e50;
+            transition: background 0.15s;
+        }
+        .navbar-top .dropdown-item:hover {
+            background: #e8f4fd;
+            color: #0d5c8e;
+        }
+        .navbar-top .dropdown-item i {
+            width: 18px;
+            margin-right: 6px;
+            color: #6c757d;
+        }
+        .dropdown-menu .dropdown-header {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 6px 10px 2px;
+        }
+        .dropdown-divider { margin: 4px 0; }
+
+        /* --- User badge --- */
+        .user-badge {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 4px 12px;
+            color: #fff;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .user-badge i { color: #7ecff8; }
+        .btn-logout {
+            background: rgba(220,53,69,0.7);
+            border: none;
+            border-radius: 20px;
+            color: #fff;
+            padding: 4px 14px;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-logout:hover { background: rgba(220,53,69,1); color: #fff; }
+
+        /* --- Content --- */
+        .main-content { padding: 1.5rem; min-height: calc(100vh - 120px); }
+        .footer {
+            background: #fff;
+            border-top: 1px solid #e0e0e0;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            color: #888;
+            text-align: center;
+        }
+
+        /* --- Custom Buttons --- */
+        .btn-primary {
+            background-color: #0056b3 !important;
+            border-color: #0056b3 !important;
+        }
+        .btn-primary:hover {
+            background-color: #004494 !important;
+            border-color: #004494 !important;
+        }
+        .text-primary {
+            color: #0056b3 !important;
+        }
+        .table-primary {
+            --bs-table-bg: #e6f2ff;
+        }
+    </style>
+</head>
+<body>
+    <!-- =========================================================
+         TOP NAVBAR
+         LÝ DO cấu trúc menu:
+         - Hệ thống: người dùng, sao lưu
+         - Danh mục: DMKH (thay DMNCC), DMTK, NganHang, TaiKhoanNH
+                     KHÔNG có DMNCC và DMKho vì KTCongNo không có 2 bảng này
+         - Đầu kỳ: SoDuDauKy, NoDauKy
+         - Phát sinh: HoaDonMuaHang (mua), HDHH (bán), PhieuKT
+         - Hạch toán: PhieuThu, PhieuChi, GBNo, GBCo
+         - Sổ sách: SoCai, SoCT
+         - Báo cáo: CongNo, NoQuaHan
+    ========================================================= -->
+    <nav class="navbar navbar-expand-lg navbar-top">
+        <div class="container-fluid">
+            <!-- LOGO / BRAND -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="@Url.Action("Index","Home")">
+                <div style="background: white; padding: 4px 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;">
+                    <img src="~/images/logo-hymetco.png" alt="Logo" style="height: 32px; object-fit: contain;" onerror="this.style.display='none'" />
+                </div>
+                <span class="ms-1">HYMETCO | KẾ TOÁN CÔNG NỢ</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto align-items-lg-center">
+
+                    <!-- HỆ THỐNG -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-cog"></i> Hệ thống
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("Index","NguoiDung")">
+                                <i class="fas fa-users"></i> Quản lý người dùng</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","SaoLuu")">
+                                <i class="fas fa-database"></i> Sao lưu dữ liệu</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","PhucHoi")">
+                                <i class="fas fa-undo"></i> Phục hồi dữ liệu</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- DANH MỤC -->
+                    <!-- LÝ DO: Chỉ giữ các bảng có trong KTCongNo.
+                         - DMNCC → DMKH (khách hàng/NCC dùng chung)
+                         - DMKho → BỎ (không có trong KTCongNo)
+                         - DMHH → GIỮ (bảng DMHH có trong KTCongNo) -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-list-alt"></i> Danh mục
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><h6 class="dropdown-header">Đối tượng</h6></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","DMKH")">
+                                <i class="fas fa-address-book"></i> Khách hàng / Nhà cung cấp</a></li>
+                            <li><div class="dropdown-divider"></div></li>
+                            <li><h6 class="dropdown-header">Kế toán</h6></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","DMTK")">
+                                <i class="fas fa-sitemap"></i> Danh mục tài khoản</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","NganHang")">
+                                <i class="fas fa-university"></i> Danh mục ngân hàng</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","TaiKhoanNH")">
+                                <i class="fas fa-piggy-bank"></i> Tài khoản ngân hàng</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- ĐẦU KỲ -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-calendar-alt"></i> Đầu kỳ
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("Index","SoDuDauKy")">
+                                <i class="fas fa-balance-scale"></i> Số dư đầu kỳ tài khoản</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","NoDauKy")">
+                                <i class="fas fa-hand-holding-usd"></i> Chi tiết công nợ đầu kỳ</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- PHÁT SINH -->
+                    <!-- LÝ DO thêm HDHH: KTCongNo có bảng HDHH (hóa đơn bán hàng)
+                         nay đã có HDHHController + Views đầy đủ -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-file-invoice"></i> Phát sinh
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><h6 class="dropdown-header">Mua hàng</h6></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","HoaDonMuaHang")">
+                                <i class="fas fa-shopping-cart"></i> Hóa đơn mua hàng</a></li>
+                            <li><div class="dropdown-divider"></div></li>
+                            <li><h6 class="dropdown-header">Bán hàng</h6></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","HDHH")">
+                                <i class="fas fa-file-invoice-dollar"></i> Hóa đơn bán hàng</a></li>
+                            <li><div class="dropdown-divider"></div></li>
+                            <li><h6 class="dropdown-header">Kế toán</h6></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","PhieuKT")">
+                                <i class="fas fa-file-alt"></i> Phiếu kế toán</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- CHỨNG TỪ HẠCH TOÁN -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-receipt"></i> Hạch toán
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("Index","PhieuThu")">
+                                <i class="fas fa-arrow-down text-success"></i> Phiếu thu tiền</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","PhieuChi")">
+                                <i class="fas fa-arrow-up text-danger"></i> Phiếu chi tiền</a></li>
+                            <li><div class="dropdown-divider"></div></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","GBNo")">
+                                <i class="fas fa-file-contract"></i> Giấy báo nợ</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","GBCo")">
+                                <i class="fas fa-file-contract text-success"></i> Giấy báo có</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- SỔ SÁCH -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-book"></i> Sổ sách
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("Index","BaoCao_SoCai")">
+                                <i class="fas fa-book-open"></i> Sổ cái tài khoản</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","BaoCao_SoCT")">
+                                <i class="fas fa-list-ul"></i> Sổ chi tiết tài khoản</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- BÁO CÁO -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-chart-bar"></i> Báo cáo
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("Index","BaoCao_CongNo")">
+                                <i class="fas fa-chart-line"></i> Tổng hợp công nợ</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index","BaoCao_NoQuaHan")">
+                                <i class="fas fa-exclamation-triangle text-warning"></i> Công nợ quá hạn</a></li>
+                        </ul>
+                    </li>
+
+                </ul><!-- end navbar-nav -->
+
+                <!-- USER INFO / LOGOUT -->
+                @if (Context.Session.GetString("TenDN") != null)
+                {
+                    <div class="d-flex align-items-center gap-2 ms-3">
+                        <div class="user-badge">
+                            <i class="fas fa-user-circle"></i>
+                            Xin chào, <strong>@Context.Session.GetString("TenDN")</strong>
+                        </div>
+                        <a href="@Url.Action("Logout","DangNhap")" class="btn-logout">
+                            <i class="fas fa-sign-out-alt me-1"></i> Đăng xuất
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        &copy; @DateTime.Now.Year &nbsp;|&nbsp;
+        <strong>Kế Toán Công Nợ</strong> &nbsp;|&nbsp;
+        Sinh viên: <strong>@VPWebsiteMVC.HeThong.tensv</strong> &nbsp;|&nbsp;
+        GVHD: <strong>@VPWebsiteMVC.HeThong.gvhd</strong>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

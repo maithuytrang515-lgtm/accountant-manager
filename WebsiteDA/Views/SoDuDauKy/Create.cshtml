@@ -1,0 +1,42 @@
+﻿@model VPWebsiteMVC.Models.SoDuDauKy
+
+<div class="container mt-4">
+    <h2 class="text-primary">Thêm Mới Số Dư Đầu Kỳ</h2>
+
+    <form method="post" class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Mã TK:</label>
+                    <select name="MaTK" class="form-control" required>
+                        <option value="" disabled selected>Chọn mã tài khoản</option>
+                        @foreach (var item in ViewBag.DMTKList as List<SelectListItem>)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Dư Nợ:</label>
+                    <input type="number" name="DuNo" class="form-control" placeholder="Nhập số dư nợ" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số Dư Có:</label>
+                    <input type="number" name="DuCo" class="form-control" placeholder="Nhập số dư có" />
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Thêm
+        </button>
+        <a href="@Url.Action("Index", "SoDuDauKy")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<!-- FontAwesome (Chỉ thêm nếu chưa có) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
